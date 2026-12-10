@@ -1,0 +1,6 @@
+{
+  "name": "Pracownia Rzeczy — Symulator Sklepu",
+  "description": "Minimalistyczny symulator sklepu internetowego z katalogiem sześciu produktów, widokiem szczegółów, koszykiem oraz potwierdzeniem zamówienia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
