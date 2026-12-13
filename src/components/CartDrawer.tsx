@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import type { CartItem, SimulatedOrder } from '../types/shop';
 import { formatOrderDate, formatPln, generateOrderNumber } from '../utils/format';
@@ -21,39 +20,21 @@ export function CartDrawer({
   onRemoveItem,
   onConfirmSimulation,
 }: CartDrawerProps) {
-  const [customerName, setCustomerName] = useState('Jan Kowalski');
-  const [customerEmail, setCustomerEmail] = useState('jan.kowalski@example.pl');
-  const [deliveryMethod, setDeliveryMethod] = useState<
-    'Kurier (symulacja)' | 'Odbiór w pracowni (symulacja)'
-  >('Kurier (symulacja)');
-  const [validationError, setValidationError] = useState('');
-
   if (!isOpen) return null;
 
+  const isEmpty = items.length === 0;
   const totalPln = items.reduce(
     (sum, item) => sum + item.product.pricePln * item.quantity,
     0
   );
   const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (items.length === 0) return;
+  const handleConfirm = () => {
+    if (isEmpty) return;
 
-    const trimmedName = customerName.trim();
-    const trimmedEmail = customerEmail.trim();
-    if (!trimmedName || !trimmedEmail.includes('@')) {
-      setValidationError('Podaj imię i nazwisko oraz poprawny adres e-mail do symulacji.');
-      return;
-    }
-
-    setValidationError('');
     const order: SimulatedOrder = {
       orderNumber: generateOrderNumber(),
       createdAt: formatOrderDate(new Date()),
-      customerName: trimmedName,
-      customerEmail: trimmedEmail,
-      deliveryMethod,
       items: items.map((item) => ({ ...item })),
       totalPln,
     };
@@ -179,92 +160,23 @@ export function CartDrawer({
           )}
         </div>
 
-        {items.length > 0 && (
-          <form
-            onSubmit={handleSubmit}
-            className="bg-white border-t border-[#E4E4DF] px-6 py-5 space-y-4"
+        <div className="bg-white border-t border-[#E4E4DF] px-6 py-5 space-y-4">
+          <div className="flex items-baseline justify-between">
+            <span className="text-sm font-medium text-[#52525B]">Suma zamówienia</span>
+            <span className="text-xl font-semibold text-[#18181B] tabular-nums">
+              {formatPln(totalPln)}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            disabled={isEmpty}
+            onClick={handleConfirm}
+            className="w-full py-3 px-5 min-h-[44px] rounded-lg bg-[#1B4332] text-white text-sm font-medium hover:bg-[#143326] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-[#1B4332]"
           >
-            <div className="grid grid-cols-1 gap-3">
-              <div>
-                <label
-                  htmlFor="sim-name"
-                  className="block text-xs font-medium text-[#52525B] mb-1"
-                >
-                  Dane do symulacji (imię i nazwisko)
-                </label>
-                <input
-                  id="sim-name"
-                  type="text"
-                  value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#F8F8F6] border border-[#E4E4DF] rounded-lg text-[#18181B] focus:outline-none focus:border-[#1B4332]"
-                  required
-                />
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label
-                    htmlFor="sim-email"
-                    className="block text-xs font-medium text-[#52525B] mb-1"
-                  >
-                    Adres e-mail
-                  </label>
-                  <input
-                    id="sim-email"
-                    type="email"
-                    value={customerEmail}
-                    onChange={(e) => setCustomerEmail(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-[#F8F8F6] border border-[#E4E4DF] rounded-lg text-[#18181B] focus:outline-none focus:border-[#1B4332]"
-                    required
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="sim-delivery"
-                    className="block text-xs font-medium text-[#52525B] mb-1"
-                  >
-                    Dostawa
-                  </label>
-                  <select
-                    id="sim-delivery"
-                    value={deliveryMethod}
-                    onChange={(e) =>
-                      setDeliveryMethod(
-                        e.target.value as
-                          | 'Kurier (symulacja)'
-                          | 'Odbiór w pracowni (symulacja)'
-                      )
-                    }
-                    className="w-full px-3 py-2 text-sm bg-[#F8F8F6] border border-[#E4E4DF] rounded-lg text-[#18181B] focus:outline-none focus:border-[#1B4332]"
-                  >
-                    <option value="Kurier (symulacja)">Kurier · 0 zł</option>
-                    <option value="Odbiór w pracowni (symulacja)">Odbiór · 0 zł</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            {validationError && (
-              <p className="text-xs text-red-700 font-medium" role="alert">
-                {validationError}
-              </p>
-            )}
-
-            <div className="pt-3 border-t border-[#F0F0EC] flex items-baseline justify-between">
-              <span className="text-sm font-medium text-[#52525B]">Suma zamówienia</span>
-              <span className="text-xl font-semibold text-[#18181B] tabular-nums">
-                {formatPln(totalPln)}
-              </span>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-3 px-5 min-h-[44px] rounded-lg bg-[#1B4332] text-white text-sm font-medium hover:bg-[#143326] transition-colors cursor-pointer"
-            >
-              Potwierdź zamówienie (symulacja)
-            </button>
-          </form>
-        )}
+            Potwierdź zamówienie (symulacja)
+          </button>
+        </div>
       </div>
     </div>
   );

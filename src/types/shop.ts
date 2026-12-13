@@ -33,9 +33,6 @@ export interface CartItem {
 export interface SimulatedOrder {
   orderNumber: string;
   createdAt: string;
-  customerName: string;
-  customerEmail: string;
-  deliveryMethod: 'Kurier (symulacja)' | 'Odbiór w pracowni (symulacja)';
   items: CartItem[];
   totalPln: number;
 }

@@ -1,4 +1,10 @@
 import type { Product } from '../types/shop';
+import ceramicCoasterImg from '../assets/images/product_ceramic_coaster_1796921443759.jpg';
+import linenTowelImg from '../assets/images/product_linen_towel_1796921446409.jpg';
+import amberCandleImg from '../assets/images/product_amber_candle_1796921446215.jpg';
+import oakTrayImg from '../assets/images/product_oak_tray_1796921444148.jpg';
+import stonewarePitcherImg from '../assets/images/product_stoneware_pitcher_1796921444511.jpg';
+import brassLampImg from '../assets/images/product_brass_lamp_1796921445718.jpg';
 
 /**
  * Sześć przykładowych produktów zapisanych lokalnie w kodzie.
@@ -14,7 +20,7 @@ export const LOCAL_PRODUCTS: Product[] = [
     shortDescription: 'Ręcznie toczona podstawka z nakrapianej kamionki pod kubek lub drobiazgi.',
     description:
       'Minimalistyczna podstawka wypalana w wysokiej temperaturze z jasnej gliny szamotowej. Surowy brzeg i półmatowe szkliwo sprawiają, że dobrze sprawdza się pod filiżankę, świecę lub biżuterię.',
-    imageUrl: '/src/assets/images/product_ceramic_coaster_1796921443759.jpg',
+    imageUrl: ceramicCoasterImg,
     imageAlt: 'Ręcznie wykonana nakrapiana ceramiczna podstawka na jasnym trawertynie',
     inStock: true,
     stockNote: 'Dostępna od ręki',
@@ -33,7 +39,7 @@ export const LOCAL_PRODUCTS: Product[] = [
     shortDescription: 'Miękki, zmiękczany len o wyraźnym splocie w kolorze naturalnego owsa.',
     description:
       'Tkany w Polsce z certyfikowanego włókna lnianego o wysokiej gramaturze. Wstępne pranie enzymatyczne nadaje tkaninie przyjemną miękkość i wysoką chłonność już od pierwszego użycia.',
-    imageUrl: '/src/assets/images/product_linen_towel_1796921446409.jpg',
+    imageUrl: linenTowelImg,
     imageAlt: 'Złożony naturalny lniany ręcznik kuchenny na kamiennym blacie',
     inStock: true,
     stockNote: 'Dostępny od ręki',
@@ -52,7 +58,7 @@ export const LOCAL_PRODUCTS: Product[] = [
     shortDescription: 'Ręcznie zalewana świeca w bursztynowym szkle z nutą bergamotki i żywicy.',
     description:
       'Kompozycja czystego wosku sojowego oraz naturalnych olejków eterycznych z bergamotki, ciepłego bursztynu i drzewa cedrowego. Bawełniany knot zapewnia równomierne, spokojne spalanie bez sadzy.',
-    imageUrl: '/src/assets/images/product_amber_candle_1796921446215.jpg',
+    imageUrl: amberCandleImg,
     imageAlt: 'Świeca sojowa w słoiku z bursztynowego szkła z papierową etykietą',
     inStock: true,
     stockNote: 'Mała partia',
@@ -71,7 +77,7 @@ export const LOCAL_PRODUCTS: Product[] = [
     shortDescription: 'Taca z litego drewna dębowego z frezowanymi uchwytami i fazowaną krawędzią.',
     description:
       'Wykonana z sezonowanego dębu europejskiego i zabezpieczona naturalnym olejem twardym bezpiecznym w kontakcie z żywnością. Wyprofilowane boki ułatwiają przenoszenie kawy i naczyń.',
-    imageUrl: '/src/assets/images/product_oak_tray_1796921444148.jpg',
+    imageUrl: oakTrayImg,
     imageAlt: 'Prostokątna taca z litego drewna dębowego z uchwytami na kamiennym stole',
     inStock: true,
     stockNote: 'Dostępna od ręki',
@@ -90,7 +96,7 @@ export const LOCAL_PRODUCTS: Product[] = [
     shortDescription: 'Kremowy dzbanek z delikatnie nakrapianej gliny o pojemności jednego litra.',
     description:
       'Klasyczna forma z precyzyjnie ukształtowanym dzióbkiem, który nie kapie podczas nalewania. Idealny do wody stołowej, lemoniady lub jako prosty wazon na polne gałązki.',
-    imageUrl: '/src/assets/images/product_stoneware_pitcher_1796921444511.jpg',
+    imageUrl: stonewarePitcherImg,
     imageAlt: 'Kremowy nakrapiany dzbanek kamionkowy na travertynowym blacie',
     inStock: true,
     stockNote: 'Dostępny od ręki',
@@ -109,7 +115,7 @@ export const LOCAL_PRODUCTS: Product[] = [
     shortDescription: 'Architektoniczna lampa ze szczotkowanego mosiądzu i mlecznego szkła opalowego.',
     description:
       'Cylindryczna podstawa z pełnego mosiądzu pięknie odbija ciepłe światło rozproszone przez matowy klosz ze szkła dmuchanego. Wyposażona w tekstylny przewód z włącznikiem przelotowym.',
-    imageUrl: '/src/assets/images/product_brass_lamp_1796921445718.jpg',
+    imageUrl: brassLampImg,
     imageAlt: 'Nowoczesna lampa stołowa ze szczotkowanego mosiądzu z kulistym kloszem',
     inStock: true,
     stockNote: 'Edycja studyjna',

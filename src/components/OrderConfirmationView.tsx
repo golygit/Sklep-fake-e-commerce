@@ -45,16 +45,6 @@ export function OrderConfirmationView({
             <dt className="text-xs text-[#71717A] uppercase tracking-wider">Data i godzina</dt>
             <dd className="mt-1 font-medium text-[#18181B]">{order.createdAt}</dd>
           </div>
-          <div>
-            <dt className="text-xs text-[#71717A] uppercase tracking-wider">Zamawiający</dt>
-            <dd className="mt-1 font-medium text-[#18181B]">
-              {order.customerName} · {order.customerEmail}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs text-[#71717A] uppercase tracking-wider">Sposób dostawy</dt>
-            <dd className="mt-1 font-medium text-[#18181B]">{order.deliveryMethod}</dd>
-          </div>
         </dl>
 
         <div className="py-6">

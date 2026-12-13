@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle, ArrowDown, ArrowUpRight, Loader2 } from 'lucide-react';
+import { AlertCircle, ArrowDown, Loader2 } from 'lucide-react';
 import { CartDrawer } from './components/CartDrawer';
 import { OrderConfirmationView } from './components/OrderConfirmationView';
 import { ProductCard } from './components/ProductCard';
@@ -138,13 +138,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleNavigateAbout = () => {
-    setView('catalog');
-    window.setTimeout(() => {
-      document.getElementById('o-pracowni')?.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
-  };
-
   const handleConfirmSimulation = (order: SimulatedOrder) => {
     setConfirmedOrder(order);
     setCart([]);
@@ -163,7 +156,6 @@ export default function App() {
         cartItemCount={cartItemCount}
         onOpenCart={() => setIsCartOpen(true)}
         onNavigateCatalog={handleNavigateCatalog}
-        onNavigateAbout={handleNavigateAbout}
       />
 
       <main className="flex-1">
@@ -297,47 +289,6 @@ export default function App() {
                   ))}
                 </div>
               )}
-            </section>
-
-            <section
-              id="o-pracowni"
-              className="border-t border-[#E4E4DF] bg-white"
-            >
-              <div className="max-w-6xl mx-auto px-4 sm:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-5">
-                  <p className="text-xs font-medium uppercase tracking-wider text-[#71717A] mb-2">
-                    Architektura katalogu
-                  </p>
-                  <h2 className="font-display text-3xl font-semibold text-[#18181B]">
-                    Gotowość na połączenie z Supabase
-                  </h2>
-                </div>
-                <div className="lg:col-span-7 space-y-4 text-sm text-[#52525B] leading-relaxed">
-                  <p>
-                    Lista sześciu produktów znajduje się lokalnie w kodzie aplikacji, a jej
-                    pobieranie przechodzi przez wydzieloną funkcję asynchroniczną{' '}
-                    <span className="font-mono text-xs text-[#18181B] bg-[#F2F2EE] px-1.5 py-0.5 rounded">
-                      fetchCatalog()
-                    </span>
-                    . Dzięki temu przejście na zdalną bazę danych w Supabase wymaga podmiany
-                    tylko jednego źródła danych bez zmian w interfejsie sklepu.
-                  </p>
-                  <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-[#71717A]">
-                    <span>6 produktów w katalogu</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Koszyk z zapisem sesji</span>
-                    <span aria-hidden="true">·</span>
-                    <button
-                      type="button"
-                      onClick={() => setIsCartOpen(true)}
-                      className="inline-flex items-center gap-1 text-[#1B4332] font-medium hover:underline cursor-pointer"
-                    >
-                      <span>Otwórz koszyk</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              </div>
             </section>
           </>
         )}

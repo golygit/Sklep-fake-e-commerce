@@ -5,14 +5,12 @@ interface TopBarProps {
   cartItemCount: number;
   onOpenCart: () => void;
   onNavigateCatalog: (category?: ProductCategory | 'Wszystkie') => void;
-  onNavigateAbout: () => void;
 }
 
 export function TopBar({
   cartItemCount,
   onOpenCart,
   onNavigateCatalog,
-  onNavigateAbout,
 }: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 bg-[#F8F8F6]/95 backdrop-blur-sm border-b border-[#E4E4DF]">
@@ -49,13 +47,6 @@ export function TopBar({
             className="hover:text-[#18181B] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Oświetlenie
-          </button>
-          <button
-            type="button"
-            onClick={onNavigateAbout}
-            className="hover:text-[#18181B] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            O pracowni
           </button>
         </nav>
 
