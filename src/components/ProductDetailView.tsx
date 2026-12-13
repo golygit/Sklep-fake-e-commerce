@@ -33,10 +33,10 @@ export function ProductDetailView({
       <button
         type="button"
         onClick={onBackToCatalog}
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#52525B] hover:text-[#18181B] mb-8 min-h-[40px] transition-colors cursor-pointer"
+        className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] mb-8 rounded-lg bg-white border border-[#E4E4DF] text-sm font-medium text-[#18181B] hover:border-[#18181B] transition-colors cursor-pointer"
       >
-        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-        <span>Wróć do katalogu</span>
+        <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <span>Wróć do sklepu</span>
       </button>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -129,13 +129,22 @@ export function ProductDetailView({
             </button>
 
             {inCartQuantity > 0 && (
-              <button
-                type="button"
-                onClick={onOpenCart}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-lg border border-[#E4E4DF] bg-[#F8F8F6] text-[#18181B] text-sm font-medium hover:border-[#18181B] transition-colors cursor-pointer"
-              >
-                <span>W koszyku: {inCartQuantity} szt. — Otwórz koszyk</span>
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={onOpenCart}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-[#E4E4DF] bg-[#F8F8F6] text-[#18181B] text-sm font-medium hover:border-[#18181B] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Otwórz koszyk ({inCartQuantity})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onBackToCatalog}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-[#E4E4DF] bg-white text-[#18181B] text-sm font-medium hover:border-[#18181B] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Kontynuuj zakupy</span>
+                </button>
+              </div>
             )}
           </div>
         </div>
