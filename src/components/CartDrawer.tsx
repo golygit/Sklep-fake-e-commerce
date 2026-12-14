@@ -1,20 +1,24 @@
-import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
-import type { CartItem, SimulatedOrder } from '../types/shop';
-import { formatOrderDate, formatPln, generateOrderNumber } from '../utils/format';
+import { AlertCircle, Loader2, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import type { CartItem } from '../types/shop';
+import { formatPln } from '../utils/format';
 import { ProductImage } from './ProductImage';
 
 interface CartDrawerProps {
   isOpen: boolean;
   items: CartItem[];
+  isSubmitting: boolean;
+  errorMessage: string | null;
   onClose: () => void;
   onUpdateQuantity: (productId: string, nextQuantity: number) => void;
   onRemoveItem: (productId: string) => void;
-  onConfirmSimulation: (order: SimulatedOrder) => void;
+  onConfirmSimulation: () => void;
 }
 
 export function CartDrawer({
   isOpen,
   items,
+  isSubmitting,
+  errorMessage,
   onClose,
   onUpdateQuantity,
   onRemoveItem,
@@ -28,19 +32,6 @@ export function CartDrawer({
     0
   );
   const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
-
-  const handleConfirm = () => {
-    if (isEmpty) return;
-
-    const order: SimulatedOrder = {
-      orderNumber: generateOrderNumber(),
-      createdAt: formatOrderDate(new Date()),
-      items: items.map((item) => ({ ...item })),
-      totalPln,
-    };
-
-    onConfirmSimulation(order);
-  };
 
   return (
     <div
@@ -114,8 +105,9 @@ export function CartDrawer({
                       <button
                         type="button"
                         onClick={() => onRemoveItem(product.id)}
+                        disabled={isSubmitting}
                         aria-label={`Usuń ${product.name} z koszyka`}
-                        className="p-1.5 -mt-1 -mr-1 text-[#71717A] hover:text-red-700 rounded-md hover:bg-red-50 transition-colors cursor-pointer shrink-0"
+                        className="p-1.5 -mt-1 -mr-1 text-[#71717A] hover:text-red-700 rounded-md hover:bg-red-50 transition-colors cursor-pointer shrink-0 disabled:opacity-40"
                       >
                         <Trash2 className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -130,7 +122,7 @@ export function CartDrawer({
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(product.id, quantity - 1)}
-                          disabled={quantity <= 1}
+                          disabled={quantity <= 1 || isSubmitting}
                           aria-label={`Zmniejsz ilość: ${product.name}`}
                           className="w-9 h-9 flex items-center justify-center text-[#18181B] disabled:opacity-35 hover:bg-[#ECECE7] rounded-l-lg transition-colors cursor-pointer disabled:cursor-not-allowed"
                         >
@@ -142,8 +134,9 @@ export function CartDrawer({
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(product.id, quantity + 1)}
+                          disabled={isSubmitting}
                           aria-label={`Zwiększ ilość: ${product.name}`}
-                          className="w-9 h-9 flex items-center justify-center text-[#18181B] hover:bg-[#ECECE7] rounded-r-lg transition-colors cursor-pointer"
+                          className="w-9 h-9 flex items-center justify-center text-[#18181B] hover:bg-[#ECECE7] rounded-r-lg transition-colors cursor-pointer disabled:opacity-35"
                         >
                           <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
@@ -161,6 +154,16 @@ export function CartDrawer({
         </div>
 
         <div className="bg-white border-t border-[#E4E4DF] px-6 py-5 space-y-4">
+          {errorMessage && (
+            <div
+              className="p-3 rounded-lg bg-red-50 border border-red-200 flex items-start gap-2 text-xs text-red-800"
+              role="alert"
+            >
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{errorMessage}</span>
+            </div>
+          )}
+
           <div className="flex items-baseline justify-between">
             <span className="text-sm font-medium text-[#52525B]">Suma zamówienia</span>
             <span className="text-xl font-semibold text-[#18181B] tabular-nums">
@@ -170,11 +173,14 @@ export function CartDrawer({
 
           <button
             type="button"
-            disabled={isEmpty}
-            onClick={handleConfirm}
-            className="w-full py-3 px-5 min-h-[44px] rounded-lg bg-[#1B4332] text-white text-sm font-medium hover:bg-[#143326] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-[#1B4332]"
+            disabled={isEmpty || isSubmitting}
+            onClick={onConfirmSimulation}
+            className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-lg bg-[#1B4332] text-white text-sm font-medium hover:bg-[#143326] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-[#1B4332]"
           >
-            Potwierdź zamówienie (symulacja)
+            {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
+            <span>
+              {isSubmitting ? 'Zapisywanie zamówienia...' : 'Potwierdź zamówienie (SYMULACJA)'}
+            </span>
           </button>
         </div>
       </div>

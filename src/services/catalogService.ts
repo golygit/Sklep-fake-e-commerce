@@ -1,5 +1,6 @@
 import { LOCAL_PRODUCTS } from '../data/catalog';
-import type { Product, ProductCategory } from '../types/shop';
+import { supabase } from '../lib/supabaseClient';
+import type { Product, ProductCategory, ProductSpec } from '../types/shop';
 
 export interface FetchCatalogOptions {
   category?: ProductCategory | 'Wszystkie';
@@ -8,50 +9,107 @@ export interface FetchCatalogOptions {
 
 export interface CatalogResponse {
   products: Product[];
-  source: 'local-code' | 'supabase';
+  source: 'supabase';
 }
 
-/**
- * Osobna funkcja do pobierania katalogu produktów.
- * Obecnie zwraca sześć produktów zapisanych lokalnie w kodzie (`LOCAL_PRODUCTS`).
- *
- * Aby podłączyć Supabase w kolejnym etapie:
- * 1. Zainicjalizuj klienta Supabase (np. `src/lib/supabaseClient.ts`).
- * 2. Zastąp blok odczytu lokalnego zapytaniem:
- *    `const { data, error } = await supabase.from('products').select('*').order('price_pln', { ascending: true });`
- * 3. Zmapuj rekordy bazy danych na interfejs `Product` i zwróć `{ products, source: 'supabase' }`.
- */
+interface SupabaseProductRow {
+  id: string;
+  sku: string;
+  name: string;
+  category: string;
+  price_pln: number | string;
+  short_description: string;
+  description: string;
+  in_stock: boolean;
+  stock_note: string | null;
+  specs: unknown;
+}
+
+const LOCAL_MEDIA_BY_ID = new Map(
+  LOCAL_PRODUCTS.map((product) => [
+    product.id,
+    { imageUrl: product.imageUrl, imageAlt: product.imageAlt },
+  ])
+);
+
+function normalizeSpecs(rawSpecs: unknown): ProductSpec[] {
+  if (!Array.isArray(rawSpecs)) return [];
+  return rawSpecs
+    .filter(
+      (entry): entry is { label: unknown; value: unknown } =>
+        typeof entry === 'object' && entry !== null && 'label' in entry && 'value' in entry
+    )
+    .map((entry) => ({
+      label: String(entry.label),
+      value: String(entry.value),
+    }));
+}
+
+function mapRowToProduct(row: SupabaseProductRow): Product {
+  const localMedia = LOCAL_MEDIA_BY_ID.get(row.id);
+
+  return {
+    id: row.id,
+    sku: row.sku,
+    name: row.name,
+    category: row.category as ProductCategory,
+    pricePln: Number(row.price_pln),
+    shortDescription: row.short_description,
+    description: row.description,
+    imageUrl: localMedia?.imageUrl ?? '',
+    imageAlt: localMedia?.imageAlt ?? row.name,
+    inStock: Boolean(row.in_stock),
+    stockNote: row.stock_note ?? (row.in_stock ? 'Dostępny od ręki' : 'Niedostępny'),
+    specs: normalizeSpecs(row.specs),
+  };
+}
+
+const PRODUCT_SELECT_COLUMNS =
+  'id, sku, name, category, price_pln, short_description, description, in_stock, stock_note, specs';
+
 export async function fetchCatalog(
   options: FetchCatalogOptions = {}
 ): Promise<CatalogResponse> {
   const { category = 'Wszystkie', sortBy = 'default' } = options;
 
-  // Krótkie opóźnienie symuluje asynchroniczne zapytanie sieciowe jak przy wywołaniu API Supabase
-  await new Promise((resolve) => setTimeout(resolve, 120));
-
-  let items = [...LOCAL_PRODUCTS];
+  let query = supabase.from('products').select(PRODUCT_SELECT_COLUMNS);
 
   if (category !== 'Wszystkie') {
-    items = items.filter((product) => product.category === category);
+    query = query.eq('category', category);
   }
 
   if (sortBy === 'price-asc') {
-    items.sort((a, b) => a.pricePln - b.pricePln);
+    query = query.order('price_pln', { ascending: true });
   } else if (sortBy === 'price-desc') {
-    items.sort((a, b) => b.pricePln - a.pricePln);
+    query = query.order('price_pln', { ascending: false });
+  } else {
+    query = query.order('sku', { ascending: true });
   }
 
+  const { data, error } = await query;
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const rows = (data ?? []) as SupabaseProductRow[];
   return {
-    products: items,
-    source: 'local-code',
+    products: rows.map(mapRowToProduct),
+    source: 'supabase',
   };
 }
 
-/**
- * Osobna funkcja do pobierania pojedynczego produktu po identyfikatorze.
- * Przygotowana pod zamianę na `.from('products').select('*').eq('id', id).single()` w Supabase.
- */
 export async function fetchProductById(id: string): Promise<Product | null> {
-  await new Promise((resolve) => setTimeout(resolve, 60));
-  return LOCAL_PRODUCTS.find((product) => product.id === id) ?? null;
+  const { data, error } = await supabase
+    .from('products')
+    .select(PRODUCT_SELECT_COLUMNS)
+    .eq('id', id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  if (!data) return null;
+  return mapRowToProduct(data as SupabaseProductRow);
 }

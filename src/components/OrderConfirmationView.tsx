@@ -22,23 +22,29 @@ export function OrderConfirmationView({
           </div>
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-[#1B4332]">
-              Potwierdzenie symulacji
+              Potwierdzenie · SYMULACJA
             </p>
             <h1 className="mt-1 font-display text-3xl sm:text-4xl font-semibold text-[#18181B]">
-              Zamówienie zostało zasymulowane
+              Zamówienie zostało zapisane
             </h1>
             <p className="mt-2 text-sm text-[#52525B] leading-relaxed">
-              To jest bezpieczne potwierdzenie testowe w trybie symulatora sklepu — żadna
-              płatność nie została pobrana ani wysłana do operatora.
+              To jest bezpieczne potwierdzenie testowe w trybie SYMULACJA — żadna płatność nie
+              została pobrana ani wysłana do operatora.
             </p>
           </div>
         </div>
 
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-6 border-b border-[#E4E4DF] text-sm">
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-b border-[#E4E4DF] text-sm">
           <div>
-            <dt className="text-xs text-[#71717A] uppercase tracking-wider">Numer symulacji</dt>
+            <dt className="text-xs text-[#71717A] uppercase tracking-wider">Numer zamówienia</dt>
             <dd className="mt-1 font-mono font-medium text-[#18181B] tabular-nums">
               {order.orderNumber}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-[#71717A] uppercase tracking-wider">ID zamówienia</dt>
+            <dd className="mt-1 font-mono text-xs font-medium text-[#18181B] break-all">
+              {order.orderId}
             </dd>
           </div>
           <div>
