@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36355051/README.md)
+
 # Pracownia Rzeczy – symulator sklepu e-commerce
 
 Projekt zaliczeniowy z Computer Science (Akademia Leona Koźmińskiego), wariant 2: symulator zakupów.
