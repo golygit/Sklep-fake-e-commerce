@@ -78,6 +78,8 @@ Poprawność sprawdzono testami opisanymi niżej. Dodatkowo klient nie ma uprawn
 | Złożenie zamówienia po zalogowaniu, odczyt historii po odświeżeniu | OK |
 | Konto B nie widzi zamówień konta A (test RLS w SQL Editor, `ROLLBACK`) | OK, 0 wierszy |
 | Błąd zapisu (tryb Offline): komunikat, koszyk zachowany, brak częściowego zamówienia | OK |
+| Konto B nie pobierze zamówienia konta A po jego ID (SQL, `ROLLBACK`) | OK, 0 wierszy |
+| Wymuszony błąd zapisu pozycji w bazie: cała transakcja cofnięta, brak częściowego zamówienia | OK |
 
 ## Źródła danych i grafik
 - Dane produktów: fikcyjne, utworzone na potrzeby projektu (`supabase/schema.sql`).
